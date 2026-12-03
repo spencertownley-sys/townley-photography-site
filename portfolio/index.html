@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1B1A1F;--paper:#F6F2EB;--pacific:#26362F;--fog:#C9C6BE;--brass:#A8895C;--mut:#6a6875;}
+:root{--ink:#1B1A1F;--paper:#F6F2EB;--pacific:#26362F;--fog:#C9C6BE;--brass:#A8895C;--brass-text:#846B47;--mut:#6a6875;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
@@ -31,7 +31,7 @@ img{display:block;max-width:100%;height:auto;}
 .imgwrap:hover img{transform:scale(1.06);}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
 a{color:inherit;text-decoration:none;}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--brass);}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--brass-text);}
 h1,h2,h3{font-family:'Fraunces',serif;font-weight:300;letter-spacing:-.01em;}
 .btn{display:inline-block;font-size:13px;letter-spacing:.04em;font-weight:500;padding:13px 26px;border-radius:100px;transition:.25s;cursor:pointer;border:1px solid var(--ink);}
 .btn-solid{background:var(--ink);color:var(--paper);}
@@ -272,7 +272,7 @@ footer a:hover{color:var(--paper);}
 .v-playbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brass);animation:vplay 14s linear infinite;}
 @keyframes vplay{from{width:0}to{width:100%}}
 .v-after{background:var(--paper);color:var(--ink);padding:110px 32px;text-align:center;}
-.v-after .eyebrow{color:var(--brass);}
+.v-after .eyebrow{color:var(--brass-text);}
 .v-after h2{font-size:clamp(28px,4vw,46px);margin:14px 0;}
 .v-after p{color:#555;max-width:52ch;margin:0 auto 26px;}
 .navlinks a.on{color:var(--brass);}
