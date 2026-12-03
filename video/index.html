@@ -281,6 +281,8 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
 .legal h3{font-size:21px;margin:34px 0 10px;font-weight:400;font-family:'Fraunces',serif;}
 .legal h3:first-child{margin-top:0;}
 .legal p{color:#3a3843;margin-bottom:12px;max-width:70ch;font-size:15.5px;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;}.rv{opacity:1;transform:none;}}
+@media (prefers-reduced-motion:reduce){.v-scrollzone{height:100vh;}.v-scrubvid,.v-downarrow,.v-hud{display:none;}.v-hero{opacity:1!important;}}
 </style>
 </head>
 <body>
@@ -301,7 +303,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
   <div class="v-scrollzone" id="vzone">
     <div class="v-stage">
       
-      <video class="v-scrubvid" id="vscrub" src="/camera-scroll.mp4" muted playsinline preload="auto"></video>
+      <video class="v-scrubvid" id="vscrub" src="/camera-scroll.mp4" muted playsinline preload="none"></video>
       <div class="v-downarrow" id="varrow" aria-hidden="true"><svg width="20" height="38" viewBox="0 0 20 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="10" y2="31"/><path d="M3 24l7 7 7-7"/></svg></div>
       
       <div class="v-hero" id="vhero">
@@ -400,7 +402,7 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
 
 document.querySelectorAll('.qa').forEach(q=>q.addEventListener('click',()=>q.classList.toggle('open')));
 
-function jump(id){const el=document.getElementById(id);if(el)scrollTo({top:el.offsetTop-60,behavior:'smooth'});}
+function jump(id){const el=document.getElementById(id);if(el)scrollTo({top:el.offsetTop-60,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});}
 (function(){ const h=(location.hash||'').replace('#',''); if(h) setTimeout(()=>jump(h),60); })();
 
 
@@ -411,6 +413,8 @@ const vzone=document.getElementById('vzone'),
   vhudbar=document.getElementById('vhudbar');
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 let vcurrent=0, vtarget=0, vdur=5.08;
+const vReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(vReduce){ vscrub.removeAttribute('src'); } else { vscrub.preload='auto'; vscrub.load(); }
 vscrub.addEventListener('loadedmetadata',()=>{ vdur=vscrub.duration||5.08; });
 try{ vscrub.pause(); vscrub.currentTime=0; }catch(e){}
 window.vMeasure=function(){
@@ -418,7 +422,7 @@ window.vMeasure=function(){
   const total=vzone.offsetHeight-innerHeight;
   vtarget=clamp(-rect.top/total);
 };
-(function vRender(){
+if(!vReduce)(function vRender(){
   requestAnimationFrame(vRender);
   vcurrent+=(vtarget-vcurrent)*0.12;
   const p=vcurrent;

@@ -281,6 +281,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
 .legal h3{font-size:21px;margin:34px 0 10px;font-weight:400;font-family:'Fraunces',serif;}
 .legal h3:first-child{margin-top:0;}
 .legal p{color:#3a3843;margin-bottom:12px;max-width:70ch;font-size:15.5px;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;}.rv{opacity:1;transform:none;}}
 </style>
 </head>
 <body>
@@ -442,7 +443,7 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
 
 document.querySelectorAll('.qa').forEach(q=>q.addEventListener('click',()=>q.classList.toggle('open')));
 
-function jump(id){const el=document.getElementById(id);if(el)scrollTo({top:el.offsetTop-60,behavior:'smooth'});}
+function jump(id){const el=document.getElementById(id);if(el)scrollTo({top:el.offsetTop-60,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});}
 (function(){ const h=(location.hash||'').replace('#',''); if(h) setTimeout(()=>jump(h),60); })();
 
 
