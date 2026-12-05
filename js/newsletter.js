@@ -183,7 +183,7 @@ var TOWNLEY_NEWSLETTER_CONFIG = {
           setStatus(form, "ok", successText(cfg));
           form.reset();
         } else {
-          setStatus(form, "error", "That did not go through" + (res.message ? " (" + res.message + ")" : "") +
+          setStatus(form, "error", "That did not go through" + (res.message ? ": " + res.message.replace(/[.\s]+$/, "") : "") +
             ". Please try again, or email me and I will add you:", { href: mailtoHref(fallback, email), label: fallback });
         }
       })
