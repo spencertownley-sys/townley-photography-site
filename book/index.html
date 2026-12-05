@@ -294,6 +294,9 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
 .inq-alert-actions .btn{font-family:inherit;padding:11px 20px;}
 .inq-note a{color:#7A5F36;text-decoration:underline;}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--brass);outline-offset:1px;}
+.field label.nl-check{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:14px;color:#3a3843;cursor:pointer;}
+.field label.nl-check input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;padding:0;accent-color:#846B47;}
+.field label.nl-check a{color:#7A5F36;text-decoration:underline;}
 </style>
 <link rel="stylesheet" href="/css/newsletter.css">
 <script src="/js/newsletter.js" defer></script>
@@ -365,6 +368,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
           </div>
           <div class="field"><label for="inqDetails">Tell me about your shoot</label><textarea name="details" id="inqDetails" placeholder="What are you looking for? Vibe, must-have shots, deadlines, anything helpful."></textarea></div>
           <div class="field"><label for="inqReferral">How did you hear about me?</label><input name="referral" id="inqReferral" placeholder="Instagram, a friend, Google…"></div>
+          <div class="field nl-optin"><label class="nl-check" for="inqNewsletter"><input type="checkbox" name="newsletter" id="inqNewsletter" value="Yes"> <span>Also send me the free session planning guide and the quarterly newsletter. Optional, and you can unsubscribe anytime (<a href="/privacy/#newsletter">privacy</a>).</span></label></div>
           <input type="hidden" name="_subject" value="New inquiry from townleyphotography.com">
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <div class="inq-alert" id="inqAlert" role="alert" tabindex="-1" hidden>
@@ -485,7 +489,7 @@ function jump(id){const el=document.getElementById(id);if(el)scrollTo({top:el.of
   if(q&&sel){ [...sel.options].forEach(o=>{ if(o.value===q||o.textContent===q) sel.value=o.value||o.textContent; }); }
 })();
 function inqAnswers(form){
-  const labels={name:'Name',email:'Email',phone:'Phone',service:'Service',date:'Preferred date',location:'Location',scope:'People, property size, or event length',budget:'Budget',details:'About the shoot',referral:'Heard about you via'};
+  const labels={name:'Name',email:'Email',phone:'Phone',service:'Service',date:'Preferred date',location:'Location',scope:'People, property size, or event length',budget:'Budget',details:'About the shoot',referral:'Heard about you via',newsletter:'Newsletter and planning guide'};
   const fd=new FormData(form);
   return Object.keys(labels).map(k=>{const v=(fd.get(k)||'').toString().trim();return v?labels[k]+': '+v:'';}).filter(Boolean).join('\n');
 }
@@ -509,6 +513,20 @@ function inqShowAlert(form){
     else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){}t.remove();}
   });
 })();
+/* Optional newsletter box: the choice always travels with the inquiry to Formspree.
+   When the MailerLite URL is set in /js/newsletter.js, the visitor is also subscribed directly. */
+function inqNewsletterOptIn(form){
+  const box=document.getElementById('inqNewsletter');
+  if(!box||!box.checked||!window.TownleyNewsletter) return;
+  const NL=window.TownleyNewsletter;
+  NL.subscribe({email:form.elements['email'].value,name:form.elements['name'].value,source:'booking-form'},NL.config()).then(res=>{
+    if(!res.ok) return;
+    const p=document.createElement('p');
+    p.style.marginTop='12px';
+    p.textContent=NL.config().doubleOptIn?'One more thing: check your inbox to confirm your newsletter signup, and the planning guide will follow.':'Your planning guide is on its way to your inbox.';
+    document.getElementById('inqDone').appendChild(p);
+  });
+}
 function submitInquiry(e){
   e.preventDefault();
   const form=document.getElementById('inqForm');
@@ -519,6 +537,7 @@ function submitInquiry(e){
     const nm=(document.getElementById('inqName').value||'').trim();
     document.getElementById('inqThanks').textContent = nm ? ('Thanks, '+nm.split(' ')[0]+'!') : 'Thanks!';
     form.style.display='none'; document.getElementById('inqDone').style.display=''; scrollTo({top:0,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});
+    inqNewsletterOptIn(form);
   };
   /* Safety net: if the form's action ever reverts to the template placeholder, offer email instead of posting to a dead URL. */
   if(/YOUR_FORM_ID/.test(form.action)){ inqShowAlert(form); return false; }
