@@ -77,8 +77,8 @@ section{padding:110px 0;}
 .sec-head{max-width:640px;margin-bottom:44px;}
 .sec-head.ctr{margin-left:auto;margin-right:auto;text-align:center;}
 .sec-head .eyebrow{display:block;margin-bottom:16px;}
-.sec-head h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;}
-.sec-head h2 .it{font-style:italic;}
+.sec-head h1,.sec-head h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;}
+.sec-head h1 .it,.sec-head h2 .it{font-style:italic;}
 .sec-head p{margin-top:16px;color:var(--mut);font-size:16px;}
 
 /* RANGE */
@@ -140,7 +140,7 @@ section{padding:110px 0;}
 .jcard{cursor:pointer;display:block;}
 .jcard .imgwrap{aspect-ratio:3/2;border-radius:12px;margin-bottom:16px;}
 .jcard .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text);}
-.jcard h3{font-size:20px;margin:8px 0;line-height:1.2;}
+.jcard h2,.jcard h3{font-size:20px;margin:8px 0;line-height:1.2;}
 .jcard p{font-size:14px;color:var(--mut);}
 
 /* BOOKING BAND */
@@ -264,8 +264,8 @@ footer a:hover{color:var(--paper);}
 @keyframes vpan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes vdrift{from{transform:scale(1)}to{transform:scale(1.15)}}
 .v-cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:2;text-align:center;}
-.v-cap h2{font-size:clamp(34px,6vw,74px);color:var(--paper);}
-.v-cap h2 .it{font-style:italic;}
+.v-cap h1,.v-cap h2{font-size:clamp(34px,6vw,74px);color:var(--paper);}
+.v-cap h1 .it,.v-cap h2 .it{font-style:italic;}
 .v-vidchip{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,235,.75);border:1px solid rgba(246,242,235,.3);border-radius:100px;padding:8px 16px;}
 .v-vidchip .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);}
 .v-playbar{position:absolute;left:32px;right:32px;bottom:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);z-index:3;overflow:hidden;}
@@ -280,8 +280,8 @@ nav.onlight .navlinks a.on{color:var(--brass-text);}
 nav.scrolled .navlinks a.on{color:#776040;}
 /* Pages with no dark hero need dark nav text, otherwise cream-on-cream is invisible */
 nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
-.legal h3{font-size:21px;margin:34px 0 10px;font-weight:400;font-family:'Fraunces',serif;}
-.legal h3:first-child{margin-top:0;}
+.legal h2,.legal h3{font-size:21px;margin:34px 0 10px;font-weight:400;font-family:'Fraunces',serif;}
+.legal h2:first-child,.legal h3:first-child{margin-top:0;}
 .legal p{color:#3a3843;margin-bottom:12px;max-width:70ch;font-size:15.5px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;}.rv{opacity:1;transform:none;}}
 </style>
@@ -305,7 +305,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
 
   <section class="inq-hero"><div class="wrap">
     <a class="backhome" href="/">&larr; Back to home</a>
-    <div class="sec-head rv"><span class="eyebrow">Photo Portfolio</span><h2>The <span class="it">work.</span></h2>
+    <div class="sec-head rv"><span class="eyebrow">Photo Portfolio</span><h1>The <span class="it">work.</span></h1>
       <p>A decade of photographs from one corner of the map: families and headshots, listings and architecture, coastline, mountains, and the animals in between. Filter by service line, or jump straight to the service you need.</p></div>
   </div></section>
 
