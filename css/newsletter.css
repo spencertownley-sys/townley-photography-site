@@ -1,0 +1,39 @@
+/* Newsletter signup forms (footer on every main page, plus /newsletter/). Logic: /js/newsletter.js */
+.nl-form{margin:0;}
+.nl-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:6px;}
+.nl-btn{font-family:inherit;width:100%;text-align:center;}
+.nl-btn[disabled]{opacity:.7;cursor:wait;}
+.nl-input:focus-visible,.nl-btn:focus-visible,.nl-form a:focus-visible{outline:2px solid var(--brass,#A8895C);outline-offset:2px;}
+.nl-input[aria-invalid="true"]{border-color:#E39A7E;}
+/* Honeypot: off-screen for people, still a field for bots */
+.nl-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden;}
+.nl-consent{font-size:12px;line-height:1.5;margin-top:10px;}
+.nl-consent a,.nl-status a{display:inline!important;padding:0!important;text-decoration:underline;text-underline-offset:2px;}
+.nl-status{font-size:13px;line-height:1.5;margin-top:10px;border-radius:8px;}
+.nl-status:empty{display:none;}
+.nl-status--ok,.nl-status--error,.nl-status--info{padding:10px 12px;}
+
+/* Footer (dark pacific background) */
+.news .nl-label{color:rgba(246,242,235,.82);}
+.news .nl-consent{color:rgba(246,242,235,.72);}
+.news .nl-consent a{color:var(--paper,#F6F2EB);font-size:12px;}
+.news .nl-status{color:var(--paper,#F6F2EB);}
+.news .nl-status a{color:var(--paper,#F6F2EB);font-size:13px;}
+.news .nl-status--ok{background:rgba(205,216,204,.14);border:1px solid rgba(205,216,204,.45);}
+.news .nl-status--error{background:rgba(227,154,126,.14);border:1px solid rgba(227,154,126,.6);}
+.news .nl-status--info{background:rgba(168,137,92,.16);border:1px solid rgba(168,137,92,.6);}
+
+/* Light backgrounds (/newsletter/ page, booking form opt-in) */
+.nl-light .nl-label{color:var(--mut,#6a6875);}
+.nl-light .nl-consent{color:var(--mut,#6a6875);}
+.nl-light .nl-consent a,.nl-light .nl-status a{color:#7A5F36;}
+.nl-light .nl-status{color:#2c2b31;}
+.nl-light .nl-status--ok{background:#EDF1EC;border:1px solid #cdd8cc;color:#2f4a33;}
+.nl-light .nl-status--error{background:#fbf0ec;border:1px solid #d9a893;color:#6e2f1b;}
+.nl-light .nl-status--info{background:#fbf9f5;border:1px solid rgba(27,26,31,.18);border-left:4px solid var(--brass,#A8895C);}
+/* "Not ready to book?" line under booking CTAs on service pages */
+.band .band-nl{font-size:14px;margin:22px auto 0;}
+.band .band-nl a{color:var(--paper,#F6F2EB);text-decoration:underline;text-underline-offset:3px;}
+.v-after .band-nl{font-size:14px;margin:22px auto 0;}
+.v-after .band-nl a{color:#7A5F36;text-decoration:underline;text-underline-offset:3px;}
+@media print{.news{display:none;}}
