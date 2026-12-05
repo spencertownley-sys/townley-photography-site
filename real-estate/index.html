@@ -283,6 +283,9 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
 .legal p{color:#3a3843;margin-bottom:12px;max-width:70ch;font-size:15.5px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;}.rv{opacity:1;transform:none;}}
 </style>
+<link rel="stylesheet" href="/css/newsletter.css">
+<script src="/js/newsletter.js" defer></script>
+<noscript><style>.nl-js{display:none!important}</style></noscript>
 </head>
 <body>
 
@@ -373,9 +376,19 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
     </div>
     <div><h4>Services</h4><a href="/portrait/">Portraits</a><a href="/real-estate/">Real Estate</a><a href="/video/">Video</a><a href="/landscape-wildlife/">Landscape &amp; Wildlife</a></div>
     <div><h4>Studio</h4><a href="/portfolio/">Portfolio</a><a href="/journal/">Journal</a><a href="/book/">Contact</a><a href="/book/">Book</a></div>
-    <div class="news"><h4>Newsletter</h4>
-      <p style="font-size:13px;margin-bottom:12px;">Location guides and seasonal offers. No spam.</p>
-      <input placeholder="you@email.com"><a class="btn btn-brass" style="width:100%;text-align:center">Subscribe</a>
+    <div class="news"><h4 id="nl-foot-h">Newsletter</h4>
+      <p style="font-size:13px;margin-bottom:12px;">Location guides and seasonal offers, plus a free <a href="/newsletter/" style="display:inline;padding:0;font-size:13px;text-decoration:underline">session planning guide</a>. No spam.</p>
+      <form class="nl-form" action="/newsletter/" method="get" data-newsletter data-source="footer" aria-labelledby="nl-foot-h">
+        <div class="nl-js">
+          <label class="nl-label" for="nl-foot-email">Email address</label>
+          <input class="nl-input" type="email" id="nl-foot-email" name="fields[email]" autocomplete="email" required placeholder="you@email.com">
+          <div class="nl-hp" aria-hidden="true"><label for="nl-foot-hp">Leave this field empty</label><input type="text" id="nl-foot-hp" name="nl_hp" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn-brass nl-btn" type="submit">Subscribe</button>
+          <p class="nl-consent">By subscribing you agree to receive emails from Townley Photography. <span class="nl-doi">You will get a confirmation email first. </span>Unsubscribe anytime. <a href="/privacy/#newsletter">Privacy</a></p>
+          <p class="nl-status" role="status" aria-live="polite"></p>
+        </div>
+        <noscript><p class="nl-consent">Signup needs JavaScript. <a href="/book/">Email me</a> and I will add you by hand.</p></noscript>
+      </form>
     </div>
   </div>
   <div class="fbot">
