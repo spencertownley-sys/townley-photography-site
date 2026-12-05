@@ -307,7 +307,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
   <div class="v-scrollzone" id="vzone">
     <div class="v-stage">
       
-      <video class="v-scrubvid" id="vscrub" src="/camera-scroll.mp4" muted playsinline preload="none"></video>
+      <video class="v-scrubvid" id="vscrub" data-src="/camera-scroll.mp4" data-poster="/images/camera-scroll-poster.webp" muted playsinline preload="none"></video>
       <div class="v-downarrow" id="varrow" aria-hidden="true"><svg width="20" height="38" viewBox="0 0 20 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="10" y2="31"/><path d="M3 24l7 7 7-7"/></svg></div>
       
       <div class="v-hero" id="vhero">
@@ -429,7 +429,9 @@ const vzone=document.getElementById('vzone'),
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 let vcurrent=0, vtarget=0, vdur=5.08;
 const vReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(vReduce){ vscrub.removeAttribute('src'); } else { vscrub.preload='auto'; vscrub.load(); }
+// The MP4 (and its first-frame poster) are only attached here, once, and never for reduced motion.
+// (With src in the HTML, setting preload started the load and a following load() restarted it: two downloads.)
+if(!vReduce){ vscrub.poster=vscrub.dataset.poster; vscrub.preload='auto'; vscrub.src=vscrub.dataset.src; }
 vscrub.addEventListener('loadedmetadata',()=>{ vdur=vscrub.duration||5.08; });
 try{ vscrub.pause(); vscrub.currentTime=0; }catch(e){}
 window.vMeasure=function(){
