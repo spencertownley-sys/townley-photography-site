@@ -236,7 +236,7 @@ footer a:hover{color:var(--paper);}
 .v-downarrow{position:absolute;right:34px;top:50%;z-index:12;color:rgba(246,242,235,.9);filter:drop-shadow(0 2px 6px rgba(0,0,0,.65));animation:vbobY 1.8s infinite;}
 @keyframes vbobY{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% + 7px))}}
 @media(max-width:600px){.v-downarrow{right:16px;}.v-downarrow svg{width:15px;height:28px;}}
-.v-scrollzone{height:340vh;position:relative;}
+.v-scrollzone{height:340vh;position:relative;background:#0c0b10;}
 .v-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(130% 100% at 50% 20%,#22212b,#0c0b10 70%);display:flex;align-items:center;justify-content:center;perspective:1300px;}
 .v-scrubvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;background:#0c0b10;pointer-events:none;}
 .v-orbit{transform-style:preserve-3d;will-change:transform;}
@@ -276,6 +276,7 @@ footer a:hover{color:var(--paper);}
 .v-after h2{font-size:clamp(28px,4vw,46px);margin:14px 0;}
 .v-after p{color:#555;max-width:52ch;margin:0 auto 26px;}
 .navlinks a.on{color:var(--brass);}
+nav.scrolled .navlinks a.on{color:#776040;}
 /* Pages with no dark hero need dark nav text, otherwise cream-on-cream is invisible */
 nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
 .legal h3{font-size:21px;margin:34px 0 10px;font-weight:400;font-family:'Fraunces',serif;}
