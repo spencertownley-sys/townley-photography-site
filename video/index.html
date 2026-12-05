@@ -124,7 +124,7 @@ section{padding:110px 0;}
 .pitch-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.03);}
 .stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:40px;padding-top:34px;border-top:1px solid rgba(246,242,235,.18);}
 .stat .n{font-family:'Fraunces',serif;font-size:38px;color:var(--paper);}
-.stat .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-top:2px;}
+.stat .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#B1966D;margin-top:2px;}
 
 /* TESTIMONIALS */
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
@@ -139,7 +139,7 @@ section{padding:110px 0;}
 @media(max-width:820px){.jgrid{grid-template-columns:1fr;}}
 .jcard{cursor:pointer;display:block;}
 .jcard .imgwrap{aspect-ratio:3/2;border-radius:12px;margin-bottom:16px;}
-.jcard .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);}
+.jcard .meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text);}
 .jcard h3{font-size:20px;margin:8px 0;line-height:1.2;}
 .jcard p{font-size:14px;color:var(--mut);}
 
@@ -176,14 +176,14 @@ footer a:hover{color:var(--paper);}
 .pkg{border:1px solid rgba(27,26,31,.12);border-radius:16px;padding:32px;background:#fff;transition:.3s;}
 .pkg:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(27,26,31,.08);}
 .pkg.feat{border-color:var(--brass);box-shadow:0 8px 30px rgba(168,137,92,.14);}
-.pkg .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);}
+.pkg .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-text);}
 .pkg .pr{font-family:'Fraunces',serif;font-size:42px;margin:10px 0 4px;}
 .pkg ul{list-style:none;margin:18px 0 24px;}
 .pkg li{font-size:14px;padding:8px 0 8px 22px;position:relative;border-top:1px solid rgba(27,26,31,.07);color:#333;}
 .pkg li:before{content:"·";position:absolute;left:0;color:var(--brass);}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
 @media(max-width:820px){.steps{grid-template-columns:1fr 1fr;}}
-.step .no{font-family:'Fraunces',serif;font-size:30px;color:var(--brass);}
+.step .no{font-family:'Fraunces',serif;font-size:30px;color:var(--brass-text);}
 .step h3{font-size:18px;margin:6px 0;}
 .step p{font-size:14px;color:var(--mut);}
 .faq{max-width:820px;}
@@ -193,7 +193,7 @@ footer a:hover{color:var(--paper);}
 .qa .a{max-height:0;overflow:hidden;transition:max-height .4s ease,margin .4s;color:var(--mut);font-size:15px;}
 .qa.open .a{max-height:220px;margin-top:12px;}
 .qa.open .q span{transform:rotate(45deg);}
-.backhome{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.05em;color:var(--brass);cursor:pointer;margin-bottom:10px;}
+.backhome{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.05em;color:var(--brass-text);cursor:pointer;margin-bottom:10px;}
 
 /* INQUIRY / INTAKE PAGE */
 .inq-hero{padding:130px 0 90px;}
@@ -204,7 +204,7 @@ footer a:hover{color:var(--paper);}
 .inq-side p{color:var(--mut);margin-top:16px;max-width:40ch;}
 .inq-steps{margin-top:28px;}
 .inq-steps .s{display:flex;gap:14px;padding:13px 0;border-top:1px solid rgba(27,26,31,.1);}
-.inq-steps .n{font-family:'Fraunces',serif;color:var(--brass);font-size:20px;line-height:1;}
+.inq-steps .n{font-family:'Fraunces',serif;color:var(--brass-text);font-size:20px;line-height:1;}
 .inq-steps .t{font-size:14px;color:#333;}
 .form{background:#fff;border:1px solid rgba(27,26,31,.1);border-radius:16px;padding:30px;box-shadow:0 8px 30px rgba(27,26,31,.05);}
 .form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
@@ -276,6 +276,7 @@ footer a:hover{color:var(--paper);}
 .v-after h2{font-size:clamp(28px,4vw,46px);margin:14px 0;}
 .v-after p{color:#555;max-width:52ch;margin:0 auto 26px;}
 .navlinks a.on{color:var(--brass);}
+nav.onlight .navlinks a.on{color:var(--brass-text);}
 nav.scrolled .navlinks a.on{color:#776040;}
 /* Pages with no dark hero need dark nav text, otherwise cream-on-cream is invisible */
 nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
