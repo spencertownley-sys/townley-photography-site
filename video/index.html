@@ -236,7 +236,7 @@ footer a:hover{color:var(--paper);}
 .v-downarrow{position:absolute;right:34px;top:50%;z-index:12;color:rgba(246,242,235,.9);filter:drop-shadow(0 2px 6px rgba(0,0,0,.65));animation:vbobY 1.8s infinite;}
 @keyframes vbobY{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% + 7px))}}
 @media(max-width:600px){.v-downarrow{right:16px;}.v-downarrow svg{width:15px;height:28px;}}
-.v-scrollzone{height:340vh;position:relative;background:#0c0b10;}
+.v-scrollzone{height:540vh;position:relative;background:#0c0b10;}
 .v-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(130% 100% at 50% 20%,#22212b,#0c0b10 70%);display:flex;align-items:center;justify-content:center;perspective:1300px;}
 .v-scrubvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;background:#0c0b10;pointer-events:none;}
 .v-orbit{transform-style:preserve-3d;will-change:transform;}
@@ -257,7 +257,7 @@ footer a:hover{color:var(--paper);}
 .v-label3d{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,242,235,.35);white-space:nowrap;}
 .v-tunnel{position:absolute;inset:0;pointer-events:none;z-index:20;background:radial-gradient(circle at 50% 46%, transparent var(--hole,120%), #050508 calc(var(--hole,120%) + 1%));opacity:0;}
 .v-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:30;pointer-events:none;}
-.v-hero{position:absolute;inset:0;z-index:25;opacity:0;pointer-events:none;overflow:hidden;background:#0c0b10;}
+.v-hero{position:absolute;inset:var(--vnav,66px) 0 0 0;z-index:25;opacity:0;pointer-events:none;overflow:hidden;background:#0c0b10;}
 .v-hero video,.v-fauxvid{width:100%;height:100%;object-fit:cover;}
 .v-fauxvid{background:linear-gradient(115deg,#26362f,#1b1a1f 45%,#3a2c1c 80%,#26362f);background-size:300% 300%;animation:vpan 14s ease-in-out infinite;position:relative;}
 .v-fauxvid:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 30% 30%,rgba(168,137,92,.25),transparent 60%),radial-gradient(50% 70% at 75% 70%,rgba(201,198,190,.14),transparent 60%);animation:vdrift 18s ease-in-out infinite alternate;}
@@ -270,6 +270,8 @@ footer a:hover{color:var(--paper);}
 .v-cap h1 .it,.v-cap h2 .it{font-style:italic;}
 .v-vidchip{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,235,.75);border:1px solid rgba(246,242,235,.3);border-radius:100px;padding:8px 16px;}
 .v-vidchip .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);}
+/* Portrait screens (phones): show the whole 16:9 reel, centered in the space below the nav, with the headline above it */
+@media (max-aspect-ratio:1/1){.v-scrollzone{height:640vh;}.v-hero .v-reel{inset:auto;top:50%;left:0;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%);}.v-hero:after{display:none;}.v-cap{inset:0 16px auto 16px;height:calc(50% - 28.125vw);gap:12px;}.v-cap h1,.v-cap h2{font-size:clamp(28px,8vw,40px);}.v-playbar{left:16px;right:16px;bottom:auto;top:calc(50% + 28.125vw + 16px);}}
 .v-playbar{position:absolute;left:32px;right:32px;bottom:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);z-index:3;overflow:hidden;}
 .v-playbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brass);}
 @keyframes vplay{from{width:0}to{width:100%}}
@@ -439,9 +441,12 @@ vscrub.addEventListener('loadedmetadata',()=>{ vdur=vscrub.duration||5.08; });
 try{ vscrub.pause(); vscrub.currentTime=0; }catch(e){}
 window.vMeasure=function(){
   const rect=vzone.getBoundingClientRect();
-  const total=vzone.offsetHeight-innerHeight;
-  vtarget=clamp(-rect.top/total);
+  // First 240vh of scrolling plays the camera animation; the rest of the zone (200vh desktop, 300vh phones) holds on the reel.
+  vtarget=clamp(-rect.top/(innerHeight*2.4));
+  vzone.style.setProperty('--vnav',(nav?nav.offsetHeight:66)+'px');
 };
+vMeasure();
+addEventListener('resize',vMeasure,{passive:true});
 // Showreel: silent (no audio track, always muted), loads only once the hero is near, plays only while visible.
 const vreel=document.getElementById('vreel'), vplay=document.querySelector('#vhero .v-playbar i');
 let vReelLoaded=false;
