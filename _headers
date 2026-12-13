@@ -12,3 +12,6 @@
 
 /camera-scroll.mp4
   Cache-Control: public, max-age=31536000, immutable
+
+/video-reel.mp4
+  Cache-Control: public, max-age=604800

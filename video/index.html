@@ -263,13 +263,15 @@ footer a:hover{color:var(--paper);}
 .v-fauxvid:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 30% 30%,rgba(168,137,92,.25),transparent 60%),radial-gradient(50% 70% at 75% 70%,rgba(201,198,190,.14),transparent 60%);animation:vdrift 18s ease-in-out infinite alternate;}
 @keyframes vpan{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes vdrift{from{transform:scale(1)}to{transform:scale(1.15)}}
+.v-reel{position:absolute;inset:0;z-index:0;background:#0c0b10;}
+.v-hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,11,16,.25),rgba(12,11,16,.45));}
 .v-cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:2;text-align:center;}
 .v-cap h1,.v-cap h2{font-size:clamp(34px,6vw,74px);color:var(--paper);}
 .v-cap h1 .it,.v-cap h2 .it{font-style:italic;}
 .v-vidchip{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,235,.75);border:1px solid rgba(246,242,235,.3);border-radius:100px;padding:8px 16px;}
 .v-vidchip .dot{width:8px;height:8px;border-radius:50%;background:var(--brass);}
 .v-playbar{position:absolute;left:32px;right:32px;bottom:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);z-index:3;overflow:hidden;}
-.v-playbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brass);animation:vplay 14s linear infinite;}
+.v-playbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brass);}
 @keyframes vplay{from{width:0}to{width:100%}}
 .v-after{background:var(--paper);color:var(--ink);padding:110px 32px;text-align:center;}
 .v-after .eyebrow{color:var(--brass-text);}
@@ -284,7 +286,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
 .legal h2:first-child,.legal h3:first-child{margin-top:0;}
 .legal p{color:#3a3843;margin-bottom:12px;max-width:70ch;font-size:15.5px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important;}.rv{opacity:1;transform:none;}}
-@media (prefers-reduced-motion:reduce){.v-scrollzone{height:100vh;}.v-scrubvid,.v-downarrow,.v-hud{display:none;}.v-hero{opacity:1!important;}}
+@media (prefers-reduced-motion:reduce){.v-scrollzone{height:100vh;}.v-scrubvid,.v-downarrow,.v-hud,.v-hero .v-playbar{display:none;}.v-hero{opacity:1!important;pointer-events:auto;}}
 </style>
 <link rel="stylesheet" href="/css/newsletter.css">
 <script src="/js/newsletter.js" defer></script>
@@ -312,7 +314,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
       <div class="v-downarrow" id="varrow" aria-hidden="true"><svg width="20" height="38" viewBox="0 0 20 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="10" y2="31"/><path d="M3 24l7 7 7-7"/></svg></div>
       
       <div class="v-hero" id="vhero">
-        <div class="v-fauxvid"></div>
+        <video class="v-reel" id="vreel" data-src="/video-reel.mp4" poster="/images/video-reel-poster.webp" muted loop playsinline preload="none" disablepictureinpicture aria-label="Townley Photography video reel: car, snowboarding, aerial performers, weddings and short film scenes"></video>
         <div class="v-cap">
           <div class="v-vidchip"><span class="dot"></span>Event Film &middot; Marketing Video</div>
           <h1>Puget Sound, <span class="it">in motion.</span></h1>
@@ -440,15 +442,30 @@ window.vMeasure=function(){
   const total=vzone.offsetHeight-innerHeight;
   vtarget=clamp(-rect.top/total);
 };
+// Showreel: silent (no audio track, always muted), loads only once the hero is near, plays only while visible.
+const vreel=document.getElementById('vreel'), vplay=document.querySelector('#vhero .v-playbar i');
+let vReelLoaded=false;
+function vReelLoad(){ if(vReelLoaded) return; vReelLoaded=true; vreel.muted=true; vreel.preload='auto'; vreel.src=vreel.dataset.src; }
+function vReelPlay(){ vReelLoad(); if(vreel.paused){ const pr=vreel.play(); if(pr&&pr.catch) pr.catch(()=>{}); } }
+function vReelPause(){ if(vReelLoaded&&!vreel.paused) vreel.pause(); }
+vreel.addEventListener('volumechange',()=>{ if(!vreel.muted) vreel.muted=true; });
+vreel.addEventListener('timeupdate',()=>{ if(vreel.duration) vplay.style.width=(vreel.currentTime/vreel.duration*100)+'%'; });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) vReelPause(); });
+if(vReduce){ vReelLoad(); vreel.controls=true; }
 if(!vReduce)(function vRender(){
   requestAnimationFrame(vRender);
   vcurrent+=(vtarget-vcurrent)*0.12;
   const p=vcurrent;
   if(vscrub.readyState>=1){ try{ vscrub.currentTime=Math.min(vdur-0.02,p*vdur); }catch(e){} }
   if(varrow) varrow.style.opacity=String(clamp(1-p*3.5));
-  vhero.style.opacity=String(clamp((p-0.86)/0.14));
+  const vho=clamp((p-0.86)/0.14);
+  vhero.style.opacity=String(vho);
   vhudbar.style.width=(p*100)+'%';
+  if(p>0.6) vReelLoad();
+  if(vho>0.05 && vzone.getBoundingClientRect().bottom>0) vReelPlay(); else vReelPause();
 })();
+
+
 
 </script>
 </body>
