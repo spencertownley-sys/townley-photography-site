@@ -238,7 +238,7 @@ footer a:hover{color:var(--paper);}
 @media(max-width:600px){.v-downarrow{right:16px;}.v-downarrow svg{width:15px;height:28px;}}
 .v-scrollzone{height:540vh;position:relative;background:#0c0b10;}
 .v-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(130% 100% at 50% 20%,#22212b,#0c0b10 70%);display:flex;align-items:center;justify-content:center;perspective:1300px;}
-.v-scrubvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;background:#0c0b10;pointer-events:none;}
+.v-scrubvid{position:absolute;inset:0;width:100%;height:100%;z-index:5;background:#0c0b10 url(/images/camera-scroll-poster.webp) center/cover no-repeat;pointer-events:none;}
 .v-orbit{transform-style:preserve-3d;will-change:transform;}
 .v-push{position:relative;width:380px;height:320px;transform-style:preserve-3d;transform-origin:50% 26%;will-change:transform;}
 .v-shadow{position:absolute;left:50%;bottom:6px;width:300px;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(6px);}
@@ -312,7 +312,7 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
   <div class="v-scrollzone" id="vzone">
     <div class="v-stage">
       
-      <video class="v-scrubvid" id="vscrub" data-src="/camera-scroll.mp4" data-poster="/images/camera-scroll-poster.webp" muted playsinline preload="none"></video>
+      <canvas class="v-scrubvid" id="vscrub" aria-hidden="true"></canvas>
       <div class="v-downarrow" id="varrow" aria-hidden="true"><svg width="20" height="38" viewBox="0 0 20 38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="10" y2="31"/><path d="M3 24l7 7 7-7"/></svg></div>
       
       <div class="v-hero" id="vhero">
@@ -432,13 +432,30 @@ const vzone=document.getElementById('vzone'),
   vhero=document.getElementById('vhero'),
   vhudbar=document.getElementById('vhudbar');
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-let vcurrent=0, vtarget=0, vdur=5.08;
+let vcurrent=0, vtarget=0;
 const vReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// The MP4 (and its first-frame poster) are only attached here, once, and never for reduced motion.
-// (With src in the HTML, setting preload started the load and a following load() restarted it: two downloads.)
-if(!vReduce){ vscrub.poster=vscrub.dataset.poster; vscrub.preload='auto'; vscrub.src=vscrub.dataset.src; }
-vscrub.addEventListener('loadedmetadata',()=>{ vdur=vscrub.duration||5.08; });
-try{ vscrub.pause(); vscrub.currentTime=0; }catch(e){}
+// Camera spin: 50 still frames drawn to a canvas as you scroll. (It used to seek an MP4, which iPhones left black:
+// iOS Safari won't paint a video that was never played.) Portrait screens get square center crops, others 16:9 frames.
+const VFRAMES=50, vctx=vscrub.getContext('2d'), vimgs=[];
+let vshown=-1, vwant=0;
+function vDraw(i){
+  // Nearest frame that has finished loading, so a fast scroll never shows a blank.
+  let img=null;
+  for(let d=0; d<VFRAMES && !img; d++){ for(const j of [i-d,i+d]){ const c=vimgs[j]; if(c&&c.complete&&c.naturalWidth){ img=c; break; } } }
+  if(!img) return;
+  const dpr=Math.min(devicePixelRatio||1,2), w=Math.round(vscrub.clientWidth*dpr), h=Math.round(vscrub.clientHeight*dpr);
+  if(!w||!h) return;
+  if(vscrub.width!==w||vscrub.height!==h){ vscrub.width=w; vscrub.height=h; }
+  const s=Math.max(w/img.naturalWidth,h/img.naturalHeight), dw=img.naturalWidth*s, dh=img.naturalHeight*s;
+  vctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+  vshown=vimgs.indexOf(img);
+}
+if(!vReduce){
+  const set=matchMedia('(max-aspect-ratio:1/1)').matches?'square':'wide';
+  const load=i=>{ const img=new Image(); img.decoding='async'; img.onload=()=>{ if(vshown!==vwant) vDraw(vwant); }; img.src='/images/camera-scroll/'+set+'/'+String(i+1).padStart(2,'0')+'.webp'; vimgs[i]=img; };
+  load(0); for(let i=1;i<VFRAMES;i++) load(i);
+  addEventListener('resize',()=>{ vshown=-1; vDraw(vwant); },{passive:true});
+}
 window.vMeasure=function(){
   const rect=vzone.getBoundingClientRect();
   // First 240vh of scrolling plays the camera animation; the rest of the zone (200vh desktop, 300vh phones) holds on the reel.
@@ -461,7 +478,8 @@ if(!vReduce)(function vRender(){
   requestAnimationFrame(vRender);
   vcurrent+=(vtarget-vcurrent)*0.12;
   const p=vcurrent;
-  if(vscrub.readyState>=1){ try{ vscrub.currentTime=Math.min(vdur-0.02,p*vdur); }catch(e){} }
+  vwant=Math.round(clamp(p)*(VFRAMES-1));
+  if(vwant!==vshown) vDraw(vwant);
   if(varrow) varrow.style.opacity=String(clamp(1-p*3.5));
   const vho=clamp((p-0.86)/0.14);
   vhero.style.opacity=String(vho);
