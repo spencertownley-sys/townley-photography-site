@@ -1,16 +1,12 @@
 # Hosting notes
 
-## `_headers` and `_redirects` are not used
+## `_headers` is not used
 
-This site is served by GitHub Pages behind Cloudflare. The two files at the repo root, `_headers` and `_redirects`, use the Netlify and Cloudflare Pages format. GitHub Pages does not read them:
+This site is served by GitHub Pages behind Cloudflare. `_headers` at the repo root uses the Netlify and Cloudflare Pages format, which GitHub Pages does not read: Jekyll skips files whose names start with an underscore, so it is not published, and none of its headers appear in live responses. It is kept as a record of the intended rules.
 
-- Jekyll skips files whose names start with an underscore, so neither file is published (both return 404 on the live site).
-- None of the headers listed in `_headers` (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, long image cache) appear in live responses.
-- The wildcard rules in `_redirects` (`/post/*`, `/product-page/*`) do nothing. Those URLs return 404.
+## Old Wix URLs
 
-The old Wix URLs that do work are handled by the stub folders (`about/`, `book-online/`, `blog/` and so on), each with a canonical link, an instant meta refresh and `noindex, follow`.
-
-The files are kept as a record of the intended rules. Editing them has no effect on the live site.
+The old Wix addresses (`/about-us`, `/book-online`, `/blog`, `/post/...` and so on) were retired in December 2026: they now get the site's 404 page, which links back to every section. `/about/` is a real page again. To send old Wix traffic somewhere specific, add a 301 in Cloudflare (Rules > Redirect Rules or Bulk Redirects).
 
 ## Where to set these instead
 
