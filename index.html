@@ -114,6 +114,8 @@ section{padding:110px 0;}
 .gallery{columns:3;column-gap:16px;}
 @media(max-width:900px){.gallery{columns:2;}}
 @media(max-width:560px){.gallery{columns:1;}}
+a.chip{display:inline-block;text-decoration:none;}
+a.gitem{display:block;color:inherit;}
 .gitem{break-inside:avoid;margin-bottom:16px;border-radius:10px;overflow:hidden;position:relative;}
 .gitem .cap{position:absolute;left:14px;bottom:12px;color:#fff;z-index:2;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:.3s;text-shadow:0 1px 8px rgba(0,0,0,.5);}
 .gitem:hover .cap{opacity:1;}
@@ -370,20 +372,20 @@ nav.onlight .nav-light,nav.onlight .nav-light .mono{color:var(--ink);}
       <button class="chip" data-f="portrait">Portraits</button>
       <button class="chip" data-f="realestate">Real Estate</button>
       <button class="chip" data-f="landwild">Landscape &amp; Wildlife</button>
-      <button class="chip" data-f="video">Video</button>
+      <a class="chip" href="/video/">Video &rarr;</a>
     </div>
     <div class="gallery" id="gallery">
       <div class="gitem" data-cat="portrait"><div class="imgwrap"><img src="/images/gallery-portrait-1.jpg" alt="Portrait photography, first birthday cake smash session" width="667" height="1000" decoding="async" loading="lazy"></div><div class="cap">Portrait</div></div>
       <div class="gitem" data-cat="landwild"><div class="imgwrap"><img src="/images/gallery-landwild-1.jpg" alt="Landscape photography, red rock desert road" width="800" height="1000" decoding="async" loading="lazy"></div><div class="cap">Landscape</div></div>
       <div class="gitem" data-cat="realestate"><div class="imgwrap"><img src="/images/gallery-realestate-1.jpg" alt="Architectural photography, modern pavilion structure" width="1000" height="563" decoding="async" loading="lazy"></div><div class="cap">Real Estate</div></div>
       <div class="gitem" data-cat="landwild"><div class="imgwrap"><img src="/images/gallery-wildlife-1.jpg" alt="Wildlife and pet photography, coastal bluff" width="667" height="1000" decoding="async" loading="lazy"></div><div class="cap">Wildlife</div></div>
-      <div class="gitem" data-cat="video"><div class="imgwrap"><img src="/images/gallery-video-1.jpg" alt="Film and video photography, golden hour portrait" width="800" height="1200" decoding="async" loading="lazy"></div><div class="cap">Video</div></div>
+      <a class="gitem" data-cat="video" href="/video/" aria-label="Watch the video work"><div class="imgwrap"><img src="/images/gallery-video-1.jpg" alt="Film and video photography, golden hour portrait" width="800" height="1200" decoding="async" loading="lazy"></div><div class="cap">Video</div></a>
       <div class="gitem" data-cat="portrait"><div class="imgwrap"><img src="/images/gallery-portrait-2.jpg" alt="Portrait photography, family with baby" width="667" height="1000" decoding="async" loading="lazy"></div><div class="cap">Portrait</div></div>
       <div class="gitem" data-cat="landwild"><div class="imgwrap"><img src="/images/gallery-landwild-2.jpg" alt="Landscape photography, Washington State ferry" width="800" height="1000" decoding="async" loading="lazy"></div><div class="cap">Landscape</div></div>
       <div class="gitem" data-cat="realestate"><div class="imgwrap"><img src="/images/gallery-realestate-2.jpg" alt="Urban architecture and city skyline photography" width="1000" height="562" decoding="async" loading="lazy"></div><div class="cap">Real Estate</div></div>
       <div class="gitem" data-cat="landwild"><div class="imgwrap"><img src="/images/gallery-wildlife-2.jpg" alt="Wildlife photography, elephant at sunset" width="1000" height="667" decoding="async" loading="lazy"></div><div class="cap">Wildlife</div></div>
       <div class="gitem" data-cat="portrait"><div class="imgwrap"><img src="/images/gallery-portrait-3.jpg" alt="Portrait photography, studio session" width="1000" height="800" decoding="async" loading="lazy"></div><div class="cap">Portrait</div></div>
-      <div class="gitem" data-cat="video"><div class="imgwrap"><img src="/images/gallery-video-2.jpg" alt="Event film photography, cinematic portrait" width="800" height="1200" decoding="async" loading="lazy"></div><div class="cap">Video</div></div>
+      <a class="gitem" data-cat="video" href="/video/" aria-label="Watch the video work"><div class="imgwrap"><img src="/images/gallery-video-2.jpg" alt="Event film photography, cinematic portrait" width="800" height="1200" decoding="async" loading="lazy"></div><div class="cap">Video</div></a>
       <div class="gitem" data-cat="landwild"><div class="imgwrap"><img src="/images/gallery-landwild-3.jpg" alt="Wildlife photography, bighorn sheep" width="750" height="1000" decoding="async" loading="lazy"></div><div class="cap">Landscape</div></div>
     </div>
   </div></section>
@@ -510,8 +512,8 @@ function postCard(p,i){
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
 document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
 
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');
+document.querySelectorAll('button.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('button.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');
   const f=c.dataset.f;
   document.querySelectorAll('#gallery .gitem').forEach(g=>g.classList.toggle('hide',!(f==='all'||g.dataset.cat===f)));
 }));
